@@ -55,13 +55,13 @@ GitDnsVPN/
 本仓库产物是**未签名 IPA**。要让 VPN 真正生效，安装时必须给主 App 与扩展同时签名，并包含以下权限（对应 `Config/*.entitlements`）：
 
 - `com.apple.developer.networking.networkextension` = `packet-tunnel-provider`
-- `com.apple.security.application-groups` = `group.io.github.tubo0617.gitdnsvpn`
+- `com.apple.security.application-groups` = `group.io.nekohasekai.sfamt`
 
-即需要：付费 Apple Developer 账号 + 带 Network Extension 能力的 App ID / Provisioning Profile（bundle id `io.github.tubo0617.gitdnsvpn` 与 `io.github.tubo0617.gitdnsvpn.tunnel`），或者在越狱 / TrollStore 环境注入对应 entitlements。未签名的包可以安装打开、可以完成 DNS 检测与列表展示，但无法创建系统 VPN 隧道。
+即需要：付费 Apple Developer 账号 + 带 Network Extension 能力的 App ID / Provisioning Profile（bundle id `io.nekohasekai.sfamt` 与 `io.nekohasekai.sfamt.extension`），或者在越狱 / TrollStore 环境注入对应 entitlements。未签名的包可以安装打开、可以完成 DNS 检测与列表展示，但无法创建系统 VPN 隧道。
 
 另：未签名环境下 App Group 不可用，隧道会自动回退到「实时 DoH 抢答」，不影响防污染解析。
 
 ## 版本
 
-- v1.0.1：更换 bundle id 与 App Group（`io.github.tubo0617.gitdnsvpn` / `.tunnel` / `group.io.github.tubo0617.gitdnsvpn`）
+- v1.0.1：更换 bundle id 与 App Group（`io.github.tubo0617.gitdnsvpn` / `.tunnel` / `group.io.nekohasekai.sfamt`）
 - v1.0.0：首个版本 —— 开关一键检测并连接、全子域名防污染、域名可访问性与速度检测、开启/关闭 VPN 快捷指令。

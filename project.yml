@@ -1,6 +1,6 @@
 name: GitDnsVPN
 options:
-  bundleIdPrefix: io.github.tubo0617
+  bundleIdPrefix: io.nekohasekai
   createIntermediateGroups: true
   deploymentTarget:
     iOS: "16.0"
@@ -29,7 +29,7 @@ targets:
         embed: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.github.tubo0617.gitdnsvpn
+        PRODUCT_BUNDLE_IDENTIFIER: io.nekohasekai.sfamt
         PRODUCT_NAME: GitDnsVPN
         INFOPLIST_FILE: Sources/App/Info.plist
         CODE_SIGN_ENTITLEMENTS: Config/GitDnsVPN.entitlements
@@ -55,7 +55,7 @@ targets:
       - path: Sources/Shared
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.github.tubo0617.gitdnsvpn.tunnel
+        PRODUCT_BUNDLE_IDENTIFIER: io.nekohasekai.sfamt.extension
         PRODUCT_NAME: GitDnsVPNTunnel
         INFOPLIST_FILE: Sources/Tunnel/Info.plist
         CODE_SIGN_ENTITLEMENTS: Config/GitDnsVPNTunnel.entitlements
