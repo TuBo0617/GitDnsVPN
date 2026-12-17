@@ -1,0 +1,39 @@
+workflows:
+  ios-unsigned:
+    name: GitDnsVPN (unsigned IPA)
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      xcode: latest
+      vars:
+        XCODE_PROJECT: "GitDnsVPN.xcodeproj"
+        XCODE_SCHEME: "GitDnsVPN"
+    scripts:
+      - name: Install XcodeGen
+        script: brew install xcodegen
+      - name: Generate Xcode project
+        script: xcodegen generate --spec project.yml
+      - name: Build
+        script: |
+          xcodebuild \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" \
+            clean build
+      - name: Package IPA
+        script: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/GitDnsVPN.app Payload/
+          rm -rf Payload/GitDnsVPN.app/_CodeSignature || true
+          zip -qry GitDnsVPN.ipa Payload
+          ls -lh GitDnsVPN.ipa
+          echo "--- PlugIns ---"
+          ls -la Payload/GitDnsVPN.app/PlugIns || true
+    artifacts:
+      - GitDnsVPN.ipa
+      - build/**/*.xcarchive
