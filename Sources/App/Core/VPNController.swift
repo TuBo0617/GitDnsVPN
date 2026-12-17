@@ -83,7 +83,7 @@ final class VPNController: ObservableObject {
         m.protocolConfiguration = proto
         m.localizedDescription = "GitHub DNS VPN"
         m.isEnabled = true
-        m.onDemandEnabled = false
+        m.isOnDemandEnabled = false
         try await m.saveToPreferences()
         try await m.loadFromPreferences()
         return m
