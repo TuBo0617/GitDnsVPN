@@ -3,7 +3,7 @@ import NetworkExtension
 import Combine
 
 enum VPNConfig {
-    static let providerBundleID = "cn.tubo.gitdnsvpn.tunnel"
+    static let providerBundleID = "io.github.tubo0617.gitdnsvpn.tunnel"
 }
 
 extension NEVPNStatus {

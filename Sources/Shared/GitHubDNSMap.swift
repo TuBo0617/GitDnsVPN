@@ -26,7 +26,7 @@ struct VerifiedDNSMap: Codable, Sendable {
 /// 未签名侧载时拿不到 App Group 容器：save/load 退化为本地 UserDefaults，
 /// 隧道会自动回退到"实时 DoH 抢答"，功能不受影响。
 enum SharedStore {
-    static let appGroupID = "group.cn.tubo.gitdnsvpn"
+    static let appGroupID = "group.io.github.tubo0617.gitdnsvpn"
     private static let mapKey = "verified_dns_map_v1"
 
     private static var sharedDefaults: UserDefaults? {

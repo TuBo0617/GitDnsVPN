@@ -8,7 +8,7 @@
 	</array>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.cn.tubo.gitdnsvpn</string>
+		<string>group.io.github.tubo0617.gitdnsvpn</string>
 	</array>
 </dict>
 </plist>
