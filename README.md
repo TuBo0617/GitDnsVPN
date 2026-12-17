@@ -63,5 +63,5 @@ GitDnsVPN/
 
 ## 版本
 
-- v1.0.1：更换 bundle id 与 App Group（`io.github.tubo0617.gitdnsvpn` / `.tunnel` / `group.io.nekohasekai.sfamt`）
+- v1.0.1：bundle id 与 App Group 换成 `io.nekohasekai.sfamt` / `io.nekohasekai.sfamt.extension` / `group.io.nekohasekai.sfamt`（取自开源 sing-box for Apple 的标识）
 - v1.0.0：首个版本 —— 开关一键检测并连接、全子域名防污染、域名可访问性与速度检测、开启/关闭 VPN 快捷指令。
